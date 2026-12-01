@@ -16,7 +16,7 @@
 
 'use strict';
 
-// eslint-disable-next-line node/no-missing-require
+// eslint-disable-next-line n/no-missing-require
 const VError = require('verror');
 
 function formatSummaryDefault(ctx) {

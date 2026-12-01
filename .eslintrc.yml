@@ -5,7 +5,7 @@ env:
 
 extends:
   - eslint:recommended
-  - plugin:node/recommended
+  - plugin:n/recommended
 
 parserOptions:
   ecmaVersion: 2020
@@ -26,3 +26,6 @@ rules:
   semi: [ error, always ]
   space-infix-ops: [ error ]
   strict: [ error, "global" ]
+  n/no-unsupported-features/es-syntax: [ error, { version: ">=22.0.0" } ]
+  n/no-unsupported-features/es-builtins: [ error, { version: ">=22.0.0" } ]
+  n/no-unsupported-features/node-builtins: [ error, { version: ">=22.0.0" } ]

@@ -5,5 +5,5 @@ globals:
   Before: readonly
   After: readonly
 rules:
-  node/no-unpublished-require: 0
-  node/no-extraneous-require: 0
+  n/no-unpublished-require: 0
+  n/no-extraneous-require: 0
