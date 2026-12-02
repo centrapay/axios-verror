@@ -269,6 +269,24 @@ describe('configure', () => {
     });
   });
 
+  test('extractInfo returning nothing keeps the HttpRequestFailed error', async () => {
+    nock('http://nock')
+      .get('/')
+      .reply(400, { message: 'invalid request' });
+    const axiosVError = AxiosVError.configure({
+      extractInfo: () => undefined,
+    });
+    const caught = await axios.request({
+      url: 'http://nock/',
+      method: 'GET',
+    }).catch(axiosVError.enhance).catch(e => e);
+    expect(caught.name).toEqual('HttpRequestFailed');
+    expect(VError.info(caught).axios).toMatchObject({
+      status: 400,
+      message: 'invalid request',
+    });
+  });
+
   test('built-in axios fields take precedence over extractInfo fields', async () => {
     nock('http://nock')
       .get('/')
