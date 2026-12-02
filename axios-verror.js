@@ -70,7 +70,7 @@ function enhanceError(err) {
     message,
   };
   const errorMessage = this.formatSummary(ctx);
-  const extracted = this.extractInfo(ctx);
+  const extracted = this.extractInfo(ctx) || {};
   throw new VError({
     name: 'HttpRequestFailed',
     cause: err,
